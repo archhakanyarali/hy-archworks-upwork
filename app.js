@@ -3,9 +3,11 @@
   'use strict';
   const $ = (s, p = document) => p.querySelector(s);
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
-  let language = window.parent.__hyLanguage || 'tr';
-  try { language = window.parent.__hyLanguage || localStorage.getItem('hy-language') || (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (_) {}
-  if (!['tr', 'en'].includes(language)) language = 'tr';
+  // English first: this edition is for international clients. Turkish only on request.
+  const LANGUAGE_KEY = 'hy-upwork-language';
+  let language = 'en';
+  try { language = localStorage.getItem(LANGUAGE_KEY) || 'en'; } catch (_) {}
+  if (!['tr', 'en'].includes(language)) language = 'en';
   const caption = el => el?.dataset[language === 'tr' ? 'captionTr' : 'captionEn'] || '';
   let galleryIndex = 0;
   const thumbs = $$('[data-gallery-index]');
@@ -29,8 +31,8 @@
     updateMotionLabel();
   }
   $$('[data-language]').forEach(b => b.addEventListener('click', () => {
-    language = b.dataset.language; window.parent.__hyLanguage = language;
-    try { localStorage.setItem('hy-language', language); } catch (_) {}
+    language = b.dataset.language;
+    try { localStorage.setItem(LANGUAGE_KEY, language); } catch (_) {}
     translate();
   }));
   const menu = $('.menu-toggle'), nav = $('#nav-links');
