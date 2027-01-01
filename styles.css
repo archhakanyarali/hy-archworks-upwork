@@ -69,3 +69,9 @@ body{background-image:linear-gradient(90deg,transparent calc(100% - 1px),#26382a
 .services{border-top:1px solid var(--line)}.service-list{border-bottom:1px solid var(--line)}.service-row{display:grid;grid-template-columns:44px 1fr 1.5fr auto;gap:28px;align-items:start;border-top:1px solid var(--line);padding:28px 0}.service-row>.plate-id{padding-top:7px}.service-row h3{font-size:23px;line-height:1.35}.service-row p{font-size:16px;line-height:1.75;color:var(--muted);max-width:620px}.service-row .text-link{white-space:nowrap;font-size:12px;gap:14px;padding:6px 0}.brief{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin-top:55px}.brief h3{font-size:23px;line-height:1.35}.brief ul{margin:0;padding-left:18px;font-size:16px;line-height:1.75}.brief li{margin-bottom:8px}.brief p{color:var(--muted);font-size:15px;margin-top:20px;max-width:680px}
 @media(max-width:1050px){.service-row{grid-template-columns:36px 1fr}.service-row p,.service-row .text-link{grid-column:2;justify-self:start}.service-row{gap:12px}}
 @media(max-width:760px){.brief{grid-template-columns:1fr;gap:18px;margin-top:35px}}
+.study-plate.tall{grid-row:span 2}
+@media(max-width:760px){.study-plate.tall{grid-row:auto}}
+.project-introduction dl>div{grid-template-columns:max(20%,92px) 1fr}
+/* keep the "All projects" link clear of the header */
+.project-heading.section{padding-top:150px}
+@media(max-width:760px){.project-heading.section{padding-top:118px}}
